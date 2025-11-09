@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traductor Español-Inglés</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Traductor Español-Inglés</h1>
+            <p>Gestiona y traduce palabras fácilmente</p>
+        </header>
+
+        <div class="content">
+            <!-- Sección Traductor -->
+            <div class="section">
+                <h2 class="section-title"> Traducir</h2>
+                <div class="translator">
+                    <div class="translator-box">
+                        <div class="language-selector">
+                            <label>Dirección:</label>
+                            <select id="direction">
+                                <option value="es-en">Español → Inglés</option>
+                                <option value="en-es">Inglés → Español</option>
+                            </select>
+                        </div>
+                        <input type="text" id="wordToTranslate" placeholder="Escribe una palabra...">
+                        <button class="btn" onclick="traducir()">Traducir</button>
+                        <div id="translationResult" class="result"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección CRUD -->
+            <div class="section">
+                <h2 class="section-title"> Agregar/Editar Palabra</h2>
+                <div id="message" class="message"></div>
+                <form id="wordForm" onsubmit="guardarPalabra(event)">
+                    <input type="hidden" id="wordId">
+                    <div class="form-group">
+                        <label for="espanol">Español:</label>
+                        <input type="text" id="espanol" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ingles">Inglés:</label>
+                        <input type="text" id="ingles" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoria">Categoría (opcional):</label>
+                        <input type="text" id="categoria" placeholder="Ej: verbo, sustantivo, adjetivo...">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">
+                            <span id="btnText">Guardar</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="cancelarEdicion()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sección Lista de Palabras -->
+            <div class="section">
+                <h2 class="section-title">Lista de Palabras</h2>
+                <div id="loadingTable" class="loading">Cargando palabras...</div>
+                <table id="wordsTableContainer">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Español</th>
+                            <th>Inglés</th>
+                            <th>Categoría</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wordsTable">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
